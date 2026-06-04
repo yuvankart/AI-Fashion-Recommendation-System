@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enigma</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/static/assets/favicon.ico" />
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="site-header__inner">
+          <a class="brand" href="/">
+            <img src="{{ url_for('static', filename='assets/9032132.png') }}" alt="Enigma" />
+            <div>
+              <div class="brand__title">Enigma</div>
+              <div class="brand__meta">Color-led style matching</div>
+            </div>
+          </a>
+          <nav class="site-nav" aria-label="Primary">
+            <a class="site-nav__link" href="/"><i class="bx bx-home-alt-2"></i><span>Home</span></a>
+            <a class="site-nav__link is-active" href="sugg.html"><i class="bx bx-images"></i><span>Matches</span></a>
+            <a class="site-nav__link" href="favs.html"><i class="bx bx-heart"></i><span>Favorites</span></a>
+            <a class="site-nav__link" href="cart.html"><i class="bx bx-shopping-bag"></i><span>Catalog</span></a>
+            <a class="site-nav__link" href="work.html"><i class="bx bx-git-branch"></i><span>Flow</span></a>
+            <a class="site-nav__link" href="crew.html"><i class="bx bx-group"></i><span>Crew</span></a>
+            <a class="site-nav__link" href="dev.html"><i class="bx bx-flask"></i><span>Lab</span></a>
+          </nav>
+        </div>
+      </header>
+
+      <section class="page-intro">
+        <div class="page-intro__copy">
+          <h1>Closest matches</h1>
+          <p>Move through the returned looks, save the ones that land, and score the results while the set is fresh.</p>
+        </div>
+        <div class="page-intro__meta" data-gallery-position>0 / 0</div>
+      </section>
+
+      {% if image_names %}
+      <main class="gallery-layout">
+        <aside class="gallery-sidebar">
+          <div class="gallery-sidebar__count" data-gallery-count>{{ image_names|length }} looks ready</div>
+          <h3 style="margin-top: 18px;">Current look</h3>
+          <p class="muted" data-gallery-title>Loading</p>
+          <p class="muted" data-gallery-subtitle></p>
+          <div class="info-card panel--soft" style="margin-top: 18px;">
+            <h3>Keep the shortlist sharp</h3>
+            <ul class="info-list">
+              <li>Save the pieces you want to revisit.</li>
+              <li>Use ratings to mark what feels closest.</li>
+              <li>Share the strongest match when you want a second opinion.</li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="gallery-stage panel" data-gallery>
+          <button class="gallery-nav gallery-nav--prev" type="button" onclick="changeImage(-1)" aria-label="Previous look">
+            <span class="icon-button"><i class="bx bx-chevron-left"></i></span>
+          </button>
+          <button class="gallery-nav gallery-nav--next" type="button" onclick="changeImage(1)" aria-label="Next look">
+            <span class="icon-button"><i class="bx bx-chevron-right"></i></span>
+          </button>
+
+          <div class="gallery-frame">
+            {% for image_name in image_names %}
+            {% set card_index = loop.index0 %}
+            <article class="image-wrapper gallery-card" id="image{{ loop.index0 }}">
+              <div class="gallery-card__media">
+                <img src="{{ url_for('static', filename='images/' + image_name) }}" alt="{{ image_name }}" />
+              </div>
+              <div class="gallery-card__body">
+                <div>
+                  <h2 class="gallery-card__title">{{ image_name.split('/')[-1] }}</h2>
+                  <p class="gallery-card__subtitle">{{ image_name.split('/')[0] }}</p>
+                </div>
+                <div class="gallery-actions">
+                  <button class="icon-button favorite-button" type="button" onclick="toggleFavorite({{ loop.index0 }})" aria-label="Save favorite">
+                    <i id="heartIcon{{ loop.index0 }}" class="bx bx-heart"></i>
+                  </button>
+                  <button class="icon-button" type="button" onclick="shareImage()" aria-label="Share look">
+                    <i class="bx bx-share-alt"></i>
+                  </button>
+                  <div class="rating" aria-label="Rate look">
+                    {% for rating in range(1, 6) %}
+                    <span class="star" onclick="toggleRating({{ card_index }}, {{ rating }})"><i id="star{{ card_index }}-{{ rating }}" class="bx bx-star"></i></span>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </section>
+      </main>
+      {% else %}
+      <section class="empty-state panel">
+        <i class="bx bx-image-add"></i>
+        <h2 style="margin: 0;">No matches yet</h2>
+        <p>Run an upload first and the next set will land here.</p>
+        <div>
+          <a class="button button--primary" href="/">Upload a look</a>
+        </div>
+      </section>
+      {% endif %}
+    </div>
+  </body>
+</html>

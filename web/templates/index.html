@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enigma</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/static/assets/favicon.ico" />
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="site-header__inner">
+          <a class="brand" href="/">
+            <img src="{{ url_for('static', filename='assets/9032132.png') }}" alt="Enigma" />
+            <div>
+              <div class="brand__title">Enigma</div>
+              <div class="brand__meta">Color-led style matching</div>
+            </div>
+          </a>
+          <nav class="site-nav" aria-label="Primary">
+            <a class="site-nav__link is-active" href="/"><i class="bx bx-home-alt-2"></i><span>Home</span></a>
+            <a class="site-nav__link" href="sugg.html"><i class="bx bx-images"></i><span>Matches</span></a>
+            <a class="site-nav__link" href="favs.html"><i class="bx bx-heart"></i><span>Favorites</span></a>
+            <a class="site-nav__link" href="cart.html"><i class="bx bx-shopping-bag"></i><span>Catalog</span></a>
+            <a class="site-nav__link" href="work.html"><i class="bx bx-git-branch"></i><span>Flow</span></a>
+            <a class="site-nav__link" href="crew.html"><i class="bx bx-group"></i><span>Crew</span></a>
+            <a class="site-nav__link" href="dev.html"><i class="bx bx-flask"></i><span>Lab</span></a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="home-grid">
+        <section class="upload-panel panel">
+          <div class="upload-panel__hero">
+            <span class="eyebrow"><i class="bx bx-sparkles"></i> Ready when you are</span>
+            <h1>Upload a look and pull back the closest color matches.</h1>
+            <p>
+              Start with a single image. Enigma reads the dominant palette, routes the request through
+              the current model, and builds a short list you can rate, save, and revisit.
+            </p>
+          </div>
+
+          <div class="upload-panel__body">
+            <form class="upload-form" action="/upload" method="post" enctype="multipart/form-data">
+              <div class="upload-actions">
+                <label class="file-button" for="file-input" data-file-label>Choose image</label>
+                <input type="file" name="image" id="file-input" accept="image/*" />
+                <button class="button button--primary" type="submit">
+                  <i class="bx bx-upload"></i>
+                  <span>Run matching</span>
+                </button>
+              </div>
+
+              <div class="upload-dropzone" data-dropzone>
+                <div class="upload-dropzone__content">
+                  <div class="upload-dropzone__icon"><i class="bx bx-cloud-upload"></i></div>
+                  <h2>Drop a photo here</h2>
+                  <p>Portraits and outfit shots work best when the shirt is clearly visible.</p>
+                </div>
+              </div>
+
+              <div class="upload-filename" data-file-name>No image selected yet</div>
+            </form>
+          </div>
+        </section>
+
+        <aside class="content-section">
+          <div class="metric-grid">
+            <div class="metric-card">
+              <span class="metric-card__value">3</span>
+              <p>Core stages before the recommender picks a match set.</p>
+            </div>
+            <div class="metric-card">
+              <span class="metric-card__value">10</span>
+              <p>Looks returned in the current recommendation pass.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>Best results</h3>
+            <ul class="info-list">
+              <li>Use a bright image with the upper body centered in frame.</li>
+              <li>Keep heavy shadows and busy backgrounds to a minimum.</li>
+              <li>Rate the stronger matches so the shortlists stay useful while you explore.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Next stop</h3>
+            <p>Once the upload finishes, jump into the match carousel and save the looks you want to keep nearby.</p>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>

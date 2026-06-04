@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enigma</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/static/assets/favicon.ico" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="site-header__inner">
+          <a class="brand" href="/">
+            <img src="{{ url_for('static', filename='assets/9032132.png') }}" alt="Enigma" />
+            <div>
+              <div class="brand__title">Enigma</div>
+              <div class="brand__meta">Color-led style matching</div>
+            </div>
+          </a>
+          <nav class="site-nav" aria-label="Primary">
+            <a class="site-nav__link" href="/"><i class="bx bx-home-alt-2"></i><span>Home</span></a>
+            <a class="site-nav__link" href="sugg.html"><i class="bx bx-images"></i><span>Matches</span></a>
+            <a class="site-nav__link" href="favs.html"><i class="bx bx-heart"></i><span>Favorites</span></a>
+            <a class="site-nav__link" href="cart.html"><i class="bx bx-shopping-bag"></i><span>Catalog</span></a>
+            <a class="site-nav__link" href="work.html"><i class="bx bx-git-branch"></i><span>Flow</span></a>
+            <a class="site-nav__link is-active" href="crew.html"><i class="bx bx-group"></i><span>Crew</span></a>
+            <a class="site-nav__link" href="dev.html"><i class="bx bx-flask"></i><span>Lab</span></a>
+          </nav>
+        </div>
+      </header>
+
+      <section class="page-intro">
+        <div class="page-intro__copy">
+          <h1>Crew</h1>
+          <p>The current build came together through a student team effort across the model, pipeline, and web pieces.</p>
+        </div>
+      </section>
+
+      <main class="team-grid">
+        <article class="team-card"><h3>G. Viswaz</h3><p>Core project contributor</p></article>
+        <article class="team-card"><h3>K. U1</h3><p>Core project contributor</p></article>
+        <article class="team-card"><h3>D. P</h3><p>Core project contributor</p></article>
+        <article class="team-card"><h3>Booby</h3><p>Core project contributor</p></article>
+        <article class="team-card"><h3>BR</h3><p>Core project contributor</p></article>
+        <article class="team-card"><h3>Khagesh</h3><p>Core project contributor</p></article>
+        <article class="team-card"><h3>Nikhil</h3><p>Core project contributor</p></article>
+      </main>
+    </div>
+  </body>
+</html>

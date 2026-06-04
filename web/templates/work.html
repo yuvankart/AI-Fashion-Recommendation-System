@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enigma</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/static/assets/favicon.ico" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="site-header__inner">
+          <a class="brand" href="/">
+            <img src="{{ url_for('static', filename='assets/9032132.png') }}" alt="Enigma" />
+            <div>
+              <div class="brand__title">Enigma</div>
+              <div class="brand__meta">Color-led style matching</div>
+            </div>
+          </a>
+          <nav class="site-nav" aria-label="Primary">
+            <a class="site-nav__link" href="/"><i class="bx bx-home-alt-2"></i><span>Home</span></a>
+            <a class="site-nav__link" href="sugg.html"><i class="bx bx-images"></i><span>Matches</span></a>
+            <a class="site-nav__link" href="favs.html"><i class="bx bx-heart"></i><span>Favorites</span></a>
+            <a class="site-nav__link" href="cart.html"><i class="bx bx-shopping-bag"></i><span>Catalog</span></a>
+            <a class="site-nav__link is-active" href="work.html"><i class="bx bx-git-branch"></i><span>Flow</span></a>
+            <a class="site-nav__link" href="crew.html"><i class="bx bx-group"></i><span>Crew</span></a>
+            <a class="site-nav__link" href="dev.html"><i class="bx bx-flask"></i><span>Lab</span></a>
+          </nav>
+        </div>
+      </header>
+
+      <section class="page-intro">
+        <div class="page-intro__copy">
+          <h1>Current pipeline</h1>
+          <p>The project still follows a narrow prototype flow: detect, crop, cluster, then rank against the stored image sets.</p>
+        </div>
+      </section>
+
+      <main class="timeline-grid">
+        <article class="timeline-card">
+          <div class="timeline-card__step">1</div>
+          <h3>Gender route</h3>
+          <p>The uploaded image is resized, converted to grayscale, and passed through the saved KNN model to choose the male or female reference set.</p>
+        </article>
+        <article class="timeline-card">
+          <div class="timeline-card__step">2</div>
+          <h3>Edge crop</h3>
+          <p>Canny edge detection finds the active region and the code crops a bounding box around those edges before color extraction begins.</p>
+        </article>
+        <article class="timeline-card">
+          <div class="timeline-card__step">3</div>
+          <h3>Color signature</h3>
+          <p>KMeans reduces the cropped image into five dominant RGB clusters, which become the compact feature vector for the next stage.</p>
+        </article>
+        <article class="timeline-card">
+          <div class="timeline-card__step">4</div>
+          <h3>Ranking</h3>
+          <p>The current recommender compares those colors against the stored dataset, blends distance with the rating column, and writes a short result list.</p>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>
